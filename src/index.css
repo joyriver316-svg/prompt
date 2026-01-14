@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+* {
+  font-family: 'Inter', sans-serif;
+}
+
+@layer utilities {
+  .card-hover {
+    @apply transition-all duration-300;
+  }
+  
+  .card-hover:hover {
+    @apply -translate-y-0.5 shadow-xl;
+  }
+  
+  .variable-tag {
+    @apply inline-block px-2 py-1 bg-blue-50 text-blue-700 rounded font-mono text-xs cursor-move transition-all;
+  }
+  
+  .variable-tag:hover {
+    @apply bg-blue-100 scale-105;
+  }
+  
+  .preview-highlight {
+    @apply bg-gradient-to-r from-blue-50 to-transparent border-l-4 border-blue-600 pl-3;
+  }
+  
+  .badge-animate {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+}
+
+.timeline-item {
+  position: relative;
+  padding-left: 1.5rem;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #e5e7eb;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -5px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: white;
+  border: 2px solid #2563eb;
+}

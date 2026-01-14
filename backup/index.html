@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KNOWLEARN Prompt - 프롬프트 관리 시스템</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .badge-animate {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.7;
+            }
+        }
+        
+        .gradient-border {
+            position: relative;
+            background: linear-gradient(white, white) padding-box,
+                        linear-gradient(135deg, #2563eb, #3b82f6) border-box;
+            border: 2px solid transparent;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 h-14 bg-slate-800 border-b border-slate-700 z-50">
+        <div class="h-full px-6 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
+                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                </div>
+                <h1 class="text-white text-xl font-semibold">KNOWLEARN Prompt</h1>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button class="text-gray-300 hover:text-white transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+                    </svg>
+                </button>
+                <div class="flex items-center space-x-2">
+                    <div class="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center text-white text-sm font-medium">
+                        A
+                    </div>
+                    <span class="text-white text-sm">관리자</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="flex pt-14">
+        <!-- Sidebar -->
+        <aside class="fixed left-0 top-14 bottom-0 w-64 bg-white border-r border-gray-200 overflow-y-auto">
+            <nav class="p-4 space-y-1">
+                <!-- Dashboard -->
+                <a href="#" class="flex items-center space-x-3 px-3 py-2 rounded-md text-gray-600 hover:bg-gray-50 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                    </svg>
+                    <span class="font-medium">대시보드</span>
+                </a>
+
+                <!-- Admin Layer -->
+                <div class="pt-4 pb-2">
+                    <h3 class="px-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">시스템 제어 (Admin)</h3>
+                </div>
+                <a href="#" class="flex items-center space-x-3 px-3 py-2 rounded-md bg-blue-50 text-blue-700 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                    </svg>
+                    <span class="font-medium">온톨로지 매핑</span>
+                </a>
+                <a href="#" class="flex items-center space-x-3 px-3 py-2 rounded-md text-gray-600 hover:bg-gray-50 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                    </svg>
+                    <span class="font-medium">출력 형식 관리</span>
+                </a>
+                <a href="#" class="flex items-center space-x-3 px-3 py-2 rounded-md text-gray-600 hover:bg-gray-50 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+                    </svg>
+                    <span class="font-medium">제약 사항 설정</span>
+                </a>
+
+                <!-- User Layer -->
+                <div class="pt-4 pb-2">
+                    <h3 class="px-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">비즈니스 운용 (User)</h3>
+                </div>
+                <a href="#" class="flex items-center space-x-3 px-3 py-2 rounded-md text-gray-600 hover:bg-gray-50 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                    </svg>
+                    <span class="font-medium">프롬프트 편집</span>
+                </a>
+                <a href="#" class="flex items-center space-x-3 px-3 py-2 rounded-md text-gray-600 hover:bg-gray-50 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
+                    </svg>
+                    <span class="font-medium">페르소나 관리</span>
+                </a>
+                <a href="#" class="flex items-center space-x-3 px-3 py-2 rounded-md text-gray-600 hover:bg-gray-50 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                    <span class="font-medium">모범 사례</span>
+                </a>
+
+                <!-- Governance -->
+                <div class="pt-4 pb-2">
+                    <h3 class="px-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">거버넌스</h3>
+                </div>
+                <a href="#" class="flex items-center space-x-3 px-3 py-2 rounded-md text-gray-600 hover:bg-gray-50 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span class="font-medium">버전 관리</span>
+                </a>
+                <a href="#" class="flex items-center space-x-3 px-3 py-2 rounded-md text-gray-600 hover:bg-gray-50 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span class="font-medium">승인 워크플로우</span>
+                </a>
+                <a href="#" class="flex items-center space-x-3 px-3 py-2 rounded-md text-gray-600 hover:bg-gray-50 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                    </svg>
+                    <span class="font-medium">가드레일 검사</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="ml-64 flex-1 p-8">
+            <!-- Page Header -->
+            <div class="mb-8">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="text-3xl font-bold text-gray-900">온톨로지 매핑 관리</h2>
+                        <p class="mt-1 text-sm text-gray-500">온톨로지 데이터 매핑 로직 및 에이전트 간 통신 프로토콜을 정의합니다</p>
+                    </div>
+                    <button class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium transition-colors shadow-sm flex items-center space-x-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                        </svg>
+                        <span>새 매핑 추가</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-gray-500">총 프롬프트</p>
+                            <p class="text-2xl font-bold text-gray-900 mt-1">24</p>
+                        </div>
+                        <div class="w-12 h-12 bg-blue-50 rounded-lg flex items-center justify-center">
+                            <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-gray-500">승인 대기</p>
+                            <p class="text-2xl font-bold text-gray-900 mt-1">3</p>
+                        </div>
+                        <div class="w-12 h-12 bg-yellow-50 rounded-lg flex items-center justify-center">
+                            <svg class="w-6 h-6 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-gray-500">활성 버전</p>
+                            <p class="text-2xl font-bold text-gray-900 mt-1">18</p>
+                        </div>
+                        <div class="w-12 h-12 bg-green-50 rounded-lg flex items-center justify-center">
+                            <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-gray-500">가드레일 위반</p>
+                            <p class="text-2xl font-bold text-gray-900 mt-1">0</p>
+                        </div>
+                        <div class="w-12 h-12 bg-gray-50 rounded-lg flex items-center justify-center">
+                            <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mapping Cards -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Card 1 -->
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 card-hover">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex-1">
+                            <div class="flex items-center space-x-2 mb-2">
+                                <h3 class="text-lg font-semibold text-gray-900">상품 정보 추출</h3>
+                                <span class="px-2 py-1 text-xs font-medium bg-green-100 text-green-700 rounded">활성</span>
+                            </div>
+                            <p class="text-sm text-gray-500">온톨로지에서 상품 정보를 추출하여 구조화된 데이터로 변환</p>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-3 mb-4">
+                        <div class="flex items-center space-x-2 text-sm">
+                            <span class="text-gray-500">엔터티:</span>
+                            <span class="px-2 py-1 bg-blue-50 text-blue-700 rounded text-xs font-mono">{Product_Name}</span>
+                            <span class="px-2 py-1 bg-blue-50 text-blue-700 rounded text-xs font-mono">{Price}</span>
+                            <span class="px-2 py-1 bg-blue-50 text-blue-700 rounded text-xs font-mono">{Category}</span>
+                        </div>
+                        <div class="flex items-center space-x-2 text-sm">
+                            <span class="text-gray-500">출력 형식:</span>
+                            <span class="px-2 py-1 bg-gray-100 text-gray-700 rounded text-xs font-mono">JSON</span>
+                        </div>
+                        <div class="flex items-center space-x-2 text-sm">
+                            <span class="text-gray-500">버전:</span>
+                            <span class="text-gray-900 font-medium">v2.3.1</span>
+                            <span class="text-gray-400">•</span>
+                            <span class="text-gray-500">2026-01-10 업데이트</span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center space-x-2 pt-4 border-t border-gray-100">
+                        <button class="flex-1 px-4 py-2 border border-gray-300 text-gray-700 hover:bg-gray-50 rounded-md font-medium transition-colors text-sm">
+                            편집
+                        </button>
+                        <button class="flex-1 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-md font-medium transition-colors text-sm">
+                            테스트
+                        </button>
+                        <button class="px-4 py-2 border border-gray-300 text-gray-700 hover:bg-gray-50 rounded-md transition-colors">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 card-hover">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex-1">
+                            <div class="flex items-center space-x-2 mb-2">
+                                <h3 class="text-lg font-semibold text-gray-900">정책 문서 분석</h3>
+                                <span class="px-2 py-1 text-xs font-medium bg-yellow-100 text-yellow-700 rounded badge-animate">검토 중</span>
+                            </div>
+                            <p class="text-sm text-gray-500">정책 문서를 분석하여 핵심 조항 및 규정을 추출</p>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-3 mb-4">
+                        <div class="flex items-center space-x-2 text-sm">
+                            <span class="text-gray-500">엔터티:</span>
+                            <span class="px-2 py-1 bg-blue-50 text-blue-700 rounded text-xs font-mono">{Policy_ID}</span>
+                            <span class="px-2 py-1 bg-blue-50 text-blue-700 rounded text-xs font-mono">{Clause}</span>
+                        </div>
+                        <div class="flex items-center space-x-2 text-sm">
+                            <span class="text-gray-500">출력 형식:</span>
+                            <span class="px-2 py-1 bg-gray-100 text-gray-700 rounded text-xs font-mono">Markdown</span>
+                        </div>
+                        <div class="flex items-center space-x-2 text-sm">
+                            <span class="text-gray-500">버전:</span>
+                            <span class="text-gray-900 font-medium">v1.5.0</span>
+                            <span class="text-gray-400">•</span>
+                            <span class="text-gray-500">2026-01-12 업데이트</span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center space-x-2 pt-4 border-t border-gray-100">
+                        <button class="flex-1 px-4 py-2 border border-gray-300 text-gray-700 hover:bg-gray-50 rounded-md font-medium transition-colors text-sm">
+                            편집
+                        </button>
+                        <button class="flex-1 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-md font-medium transition-colors text-sm">
+                            테스트
+                        </button>
+                        <button class="px-4 py-2 border border-gray-300 text-gray-700 hover:bg-gray-50 rounded-md transition-colors">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 card-hover">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex-1">
+                            <div class="flex items-center space-x-2 mb-2">
+                                <h3 class="text-lg font-semibold text-gray-900">고객 문의 분류</h3>
+                                <span class="px-2 py-1 text-xs font-medium bg-green-100 text-green-700 rounded">활성</span>
+                            </div>
+                            <p class="text-sm text-gray-500">고객 문의를 카테고리별로 자동 분류 및 우선순위 지정</p>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-3 mb-4">
+                        <div class="flex items-center space-x-2 text-sm">
+                            <span class="text-gray-500">엔터티:</span>
+                            <span class="px-2 py-1 bg-blue-50 text-blue-700 rounded text-xs font-mono">{Inquiry_Type}</span>
+                            <span class="px-2 py-1 bg-blue-50 text-blue-700 rounded text-xs font-mono">{Priority}</span>
+                        </div>
+                        <div class="flex items-center space-x-2 text-sm">
+                            <span class="text-gray-500">출력 형식:</span>
+                            <span class="px-2 py-1 bg-gray-100 text-gray-700 rounded text-xs font-mono">JSON</span>
+                        </div>
+                        <div class="flex items-center space-x-2 text-sm">
+                            <span class="text-gray-500">버전:</span>
+                            <span class="text-gray-900 font-medium">v3.1.2</span>
+                            <span class="text-gray-400">•</span>
+                            <span class="text-gray-500">2026-01-08 업데이트</span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center space-x-2 pt-4 border-t border-gray-100">
+                        <button class="flex-1 px-4 py-2 border border-gray-300 text-gray-700 hover:bg-gray-50 rounded-md font-medium transition-colors text-sm">
+                            편집
+                        </button>
+                        <button class="flex-1 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-md font-medium transition-colors text-sm">
+                            테스트
+                        </button>
+                        <button class="px-4 py-2 border border-gray-300 text-gray-700 hover:bg-gray-50 rounded-md transition-colors">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 card-hover gradient-border">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex-1">
+                            <div class="flex items-center space-x-2 mb-2">
+                                <h3 class="text-lg font-semibold text-gray-900">RAG 컨텍스트 생성</h3>
+                                <span class="px-2 py-1 text-xs font-medium bg-blue-100 text-blue-700 rounded">신규</span>
+                            </div>
+                            <p class="text-sm text-gray-500">검색 결과를 바탕으로 최적화된 컨텍스트 생성</p>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-3 mb-4">
+                        <div class="flex items-center space-x-2 text-sm">
+                            <span class="text-gray-500">엔터티:</span>
+                            <span class="px-2 py-1 bg-blue-50 text-blue-700 rounded text-xs font-mono">{Query}</span>
+                            <span class="px-2 py-1 bg-blue-50 text-blue-700 rounded text-xs font-mono">{Context}</span>
+                        </div>
+                        <div class="flex items-center space-x-2 text-sm">
+                            <span class="text-gray-500">출력 형식:</span>
+                            <span class="px-2 py-1 bg-gray-100 text-gray-700 rounded text-xs font-mono">Text</span>
+                        </div>
+                        <div class="flex items-center space-x-2 text-sm">
+                            <span class="text-gray-500">버전:</span>
+                            <span class="text-gray-900 font-medium">v1.0.0</span>
+                            <span class="text-gray-400">•</span>
+                            <span class="text-gray-500">2026-01-13 업데이트</span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center space-x-2 pt-4 border-t border-gray-100">
+                        <button class="flex-1 px-4 py-2 border border-gray-300 text-gray-700 hover:bg-gray-50 rounded-md font-medium transition-colors text-sm">
+                            편집
+                        </button>
+                        <button class="flex-1 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-md font-medium transition-colors text-sm">
+                            테스트
+                        </button>
+                        <button class="px-4 py-2 border border-gray-300 text-gray-700 hover:bg-gray-50 rounded-md transition-colors">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="mt-8 bg-white rounded-lg shadow-sm border border-gray-200">
+                <div class="px-6 py-4 border-b border-gray-200">
+                    <h3 class="text-lg font-semibold text-gray-900">최근 활동</h3>
+                </div>
+                <div class="divide-y divide-gray-100">
+                    <div class="px-6 py-4 flex items-center justify-between hover:bg-gray-50 transition-colors">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
+                                <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium text-gray-900">정책 문서 분석 프롬프트 수정</p>
+                                <p class="text-xs text-gray-500">관리자가 v1.5.0으로 업데이트</p>
+                            </div>
+                        </div>
+                        <span class="text-xs text-gray-500">5분 전</span>
+                    </div>
+                    <div class="px-6 py-4 flex items-center justify-between hover:bg-gray-50 transition-colors">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center">
+                                <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium text-gray-900">RAG 컨텍스트 생성 프롬프트 승인</p>
+                                <p class="text-xs text-gray-500">시스템 관리자가 승인하고 배포</p>
+                            </div>
+                        </div>
+                        <span class="text-xs text-gray-500">1시간 전</span>
+                    </div>
+                    <div class="px-6 py-4 flex items-center justify-between hover:bg-gray-50 transition-colors">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-10 h-10 bg-yellow-100 rounded-full flex items-center justify-center">
+                                <svg class="w-5 h-5 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium text-gray-900">가드레일 위반 감지</p>
+                                <p class="text-xs text-gray-500">필수 변수 누락으로 인한 자동 필터링</p>
+                            </div>
+                        </div>
+                        <span class="text-xs text-gray-500">3시간 전</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
